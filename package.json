@@ -1,0 +1,69 @@
+{
+  "name": "@xlxz/utils",
+  "version": "1.0.2",
+  "description": "A utility package containing storage management and debouncer functionality",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src/**/*.ts",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run test:ci && npm run build",
+    "pre-publish-check": "node scripts/pre-publish-check.js",
+    "publish-package": "npm run pre-publish-check && npm publish --access public"
+  },
+  "keywords": [
+    "storage",
+    "debouncer",
+    "vue",
+    "reactive",
+    "utilities",
+    "typescript"
+  ],
+  "author": "XLXZ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xlxz/utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xlxz/utils/issues"
+  },
+  "homepage": "https://github.com/xlxz/utils#readme",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@rollup/plugin-typescript": "^11.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "rollup": "^3.0.0",
+    "rollup-plugin-dts": "^6.0.0",
+    "tslib": "^2.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "dependencies": {
+    "@vue/reactivity": "^3.5.18",
+    "reflect-metadata": "^0.1.13"
+  }
+}
