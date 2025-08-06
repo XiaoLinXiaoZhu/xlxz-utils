@@ -1,6 +1,6 @@
 {
   "name": "@xlxz/utils",
-  "version": "1.0.3",
+  "version": "1.0.6",
   "description": "A utility package containing storage management and debouncer functionality",
   "type": "module",
   "main": "dist/index.js",

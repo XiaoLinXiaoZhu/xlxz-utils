@@ -13,7 +13,7 @@ export {
 } from './debouncer';
 
 // 类型定义导出
-export type { IFileSystemBase } from './types/IFileSystem';
+export type { IFileSystemBase, IPath } from './types/IFileSystem';
 
 // 工具类导出
 export { CachedObject } from './utils/CachedObject';
