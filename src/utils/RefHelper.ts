@@ -1,7 +1,7 @@
 // ref 帮助工具
 // 使用 @vue/reactivity 提供的响应式系统
 
-import { ref, shallowRef, isRef, type Ref } from '@vue/reactivity';
+import { shallowRef, isRef, type Ref } from '@vue/reactivity';
 
 // 检查一个值是否是 Ref 对象
 export const isRefObject = <T>(value: T | Ref<T>): value is Ref<T> => {

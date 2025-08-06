@@ -1,2 +1,2 @@
 export { Storage, StorageValue } from './Storage';
-export { StorageProperty, StorageClassDecorator } from './StorageDecorator';
+export { StorageProperty, StorageClass } from './StorageDecorator';

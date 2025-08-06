@@ -47,7 +47,7 @@ export class MemoryFileSystem implements IFileSystemBase {
     return this.files.has(normalizedPath);
   }
 
-  async createDirectory(dirPath: string): Promise<void> {
+  async createDirectory(_dirPath: string): Promise<void> {
     // 内存文件系统不需要显式创建目录
     // 这里什么也不做
   }

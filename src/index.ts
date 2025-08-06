@@ -3,7 +3,7 @@ export {
   Storage,
   StorageValue,
   StorageProperty,
-  StorageClassDecorator
+  StorageClass
 } from './storage';
 
 // Debouncer 相关导出

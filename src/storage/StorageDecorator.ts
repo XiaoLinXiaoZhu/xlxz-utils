@@ -12,7 +12,7 @@ interface StoragePropertyMetadata {
 const instanceCounters = new Map<string, number>();
 
 // 属性装饰器 - 简化版本，不需要类型推断
-export function storage(customStorageKey?: string) {
+export function StorageProperty(customStorageKey?: string) {
   return function (target: any, propertyKey: string) {
     console.log(`装饰器标记属性: ${propertyKey}`);
     
@@ -101,7 +101,3 @@ export function StorageClass(storageBackend: Storage) {
     };
   };
 }
-
-// 别名导出以保持向后兼容性
-export { storage as StorageProperty };
-export { StorageClass as StorageClassDecorator };
