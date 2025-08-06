@@ -32,7 +32,7 @@ export function storage(customStorageKey?: string) {
 export function StorageClass(storageBackend: Storage) {
   return function <T extends { new (...args: any[]): {} }>(constructor: T) {
     return class extends constructor {
-      protected _storageValues: Array<{ key: string; storageValue: StorageValue<any> }> = [];
+      public _storageValues: Array<{ key: string; storageValue: StorageValue<any> }> = [];
 
       constructor(...args: any[]) {
         super(...args);
