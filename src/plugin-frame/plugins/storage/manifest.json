@@ -1,0 +1,68 @@
+{
+  "name": "storage",
+  "version": "1.0.0",
+  "description": "A flexible storage service for the plugin framework",
+  "author": "XLXZ",
+  "license": "MIT",
+  "keywords": ["storage", "persistence", "data"],
+  "type": "core",
+  "priority": 2,
+  "required": false,
+  "disableable": true,
+  "provides": ["core:storage"],
+  "consumes": ["core:logger"],
+  "dependencies": ["logger"],
+  "scopes": ["*"],
+  "configSchema": {
+    "properties": {
+      "driver": {
+        "type": "string",
+        "description": "Storage driver",
+        "enum": ["memory", "localStorage", "indexedDB", "file"],
+        "default": "localStorage"
+      },
+      "prefix": {
+        "type": "string",
+        "description": "Storage key prefix",
+        "default": "plugin-storage"
+      },
+      "compress": {
+        "type": "boolean",
+        "description": "Enable compression",
+        "default": false
+      },
+      "encrypt": {
+        "type": "boolean",
+        "description": "Enable encryption",
+        "default": false
+      },
+      "encryptionKey": {
+        "type": "string",
+        "description": "Encryption key",
+        "minLength": 16
+      },
+      "maxSize": {
+        "type": "number",
+        "description": "Maximum storage size in bytes",
+        "minimum": 1024,
+        "default": 10485760
+      },
+      "ttl": {
+        "type": "number",
+        "description": "Time to live in milliseconds",
+        "minimum": 1000
+      },
+      "versioning": {
+        "type": "boolean",
+        "description": "Enable versioning",
+        "default": false
+      },
+      "version": {
+        "type": "string",
+        "description": "Current version",
+        "default": "1.0.0"
+      }
+    },
+    "required": ["driver", "prefix"]
+  }
+}

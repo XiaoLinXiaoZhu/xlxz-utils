@@ -1,0 +1,58 @@
+{
+  "name": "logger",
+  "version": "1.0.0",
+  "description": "A comprehensive logging service for the plugin framework",
+  "author": "XLXZ",
+  "license": "MIT",
+  "keywords": ["logging", "core", "service"],
+  "type": "core",
+  "priority": 1,
+  "required": true,
+  "disableable": false,
+  "provides": ["core:logger"],
+  "scopes": ["*"],
+  "configSchema": {
+    "properties": {
+      "level": {
+        "type": "string",
+        "description": "Log level",
+        "enum": ["debug", "info", "warn", "error"],
+        "default": "info"
+      },
+      "output": {
+        "type": "string",
+        "description": "Output target",
+        "enum": ["console", "file", "both"],
+        "default": "console"
+      },
+      "timestamp": {
+        "type": "boolean",
+        "description": "Include timestamp in logs",
+        "default": true
+      },
+      "includePlugin": {
+        "type": "boolean",
+        "description": "Include plugin name in logs",
+        "default": true
+      },
+      "filePath": {
+        "type": "string",
+        "description": "Log file path",
+        "default": "./logs/app.log"
+      },
+      "maxFileSize": {
+        "type": "number",
+        "description": "Maximum file size in bytes",
+        "default": 10485760,
+        "minimum": 1024
+      },
+      "maxFiles": {
+        "type": "number",
+        "description": "Maximum number of log files",
+        "default": 5,
+        "minimum": 1
+      }
+    },
+    "required": ["level", "output"]
+  }
+}

@@ -28,3 +28,6 @@ export {
 
 // 示例实现导出
 export { MemoryFileSystem } from './implementations/MemoryFileSystem';
+
+// Type-Driven Plugin Framework 相关导出
+export * from './plugin-frame';
