@@ -3,7 +3,7 @@
  */
 
 import { definePlugin } from '../../contracts';
-import { LoggerServiceName, LoggerService, LoggerConfig, ConsoleLogHandler, FileLogHandler, LogEntry } from './types';
+import { LoggerServiceName, LoggerService, LoggerConfig, ConsoleLogHandler, FileLogHandler, LogEntry, LogLevel } from './types';
 import manifest from './manifest.json';
 
 /**
@@ -86,14 +86,14 @@ class LoggerServiceImpl implements LoggerService {
     };
   }
 
-  setLevel(level: string): void {
-    this.config.level = level as any;
+  setLevel(level: LogLevel): void {
+    this.config.level = level;
     this.handlers.forEach(({ handler }) => {
-      handler.setLevel(level as any);
+      handler.setLevel(level);
     });
   }
 
-  getLevel(): string {
+  getLevel(): LogLevel {
     return this.config.level;
   }
 }
@@ -123,19 +123,19 @@ export default definePlugin<LoggerConfig>({
       loggerInstance.info('logger', 'Logger service registered successfully');
     },
 
-    onEnable: async () => {
+    onEnable: async (core) => {
       // 获取logger服务并记录启用日志
       const logger = core.services.get(LoggerServiceName);
-      if (logger) {
-        logger.info('logger', 'Logger plugin enabled');
+      if (logger && 'info' in logger) {
+        (logger as any).info('logger', 'Logger plugin enabled');
       }
     },
 
-    onDisable: async () => {
+    onDisable: async (core) => {
       // 获取logger服务并记录禁用日志
       const logger = core.services.get(LoggerServiceName);
-      if (logger) {
-        logger.info('logger', 'Logger plugin disabled');
+      if (logger && 'info' in logger) {
+        (logger as any).info('logger', 'Logger plugin disabled');
       }
     }
   },

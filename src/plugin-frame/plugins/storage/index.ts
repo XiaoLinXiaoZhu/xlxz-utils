@@ -226,7 +226,8 @@ export default definePlugin<StorageConfig>({
       
       // 创建Storage服务实例
       const storageInstance = new StorageServiceImpl(config, logger);
-      await storageInstance.init();
+      // 初始化存储实例
+      await (storageInstance as any).init();
       
       // 注册服务到全局注册表
       // 类型安全：'core:storage' 和 storageInstance 的类型被自动校验
@@ -237,22 +238,28 @@ export default definePlugin<StorageConfig>({
       }
 
       // 记录日志
-      logger?.info('storage', 'Storage service registered successfully', { 
-        driver: config.driver,
-        prefix: config.prefix 
-      });
+      if (logger && 'info' in logger) {
+        (logger as any).info('storage', 'Storage service registered successfully', { 
+          driver: config.driver,
+          prefix: config.prefix 
+        });
+      }
     },
 
-    onEnable: async () => {
+    onEnable: async (core) => {
       // 获取logger服务并记录启用日志
       const logger = core.services.get('core:logger' as any);
-      logger?.info('storage', 'Storage plugin enabled');
+      if (logger && 'info' in logger) {
+        (logger as any).info('storage', 'Storage plugin enabled');
+      }
     },
 
-    onDisable: async () => {
+    onDisable: async (core) => {
       // 获取logger服务并记录禁用日志
       const logger = core.services.get('core:logger' as any);
-      logger?.info('storage', 'Storage plugin disabled');
+      if (logger && 'info' in logger) {
+        (logger as any).info('storage', 'Storage plugin disabled');
+      }
     }
   },
 

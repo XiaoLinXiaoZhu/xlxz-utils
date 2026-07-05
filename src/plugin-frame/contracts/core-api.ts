@@ -221,18 +221,21 @@ export interface Lifecycle<TConfig = unknown> {
   
   /**
    * 插件启用时调用
+   * @param core 核心API实例
    */
-  onEnable: () => Promise<void>;
+  onEnable: (core: CoreAPI<TConfig>) => Promise<void>;
   
   /**
    * 插件禁用时调用
+   * @param core 核心API实例
    */
-  onDisable: () => Promise<void>;
+  onDisable: (core: CoreAPI<TConfig>) => Promise<void>;
   
   /**
    * 插件卸载时调用
+   * @param core 核心API实例
    */
-  onUnload?: () => Promise<void>;
+  onUnload?: (core: CoreAPI<TConfig>) => Promise<void>;
 }
 
 /**

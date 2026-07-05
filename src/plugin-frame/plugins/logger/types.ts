@@ -137,7 +137,10 @@ export class ConsoleLogHandler implements LogHandler {
     const prefix = `[${timestamp}] [${entry.level.toUpperCase()}] [${entry.plugin}]`;
     const message = entry.context ? `${prefix} [${entry.context}] ${entry.message}` : `${prefix} ${entry.message}`;
 
-    console[entry.level as keyof Console]?.(message, ...entry.args);
+    const consoleMethod = console[entry.level as keyof Console] as Function;
+    if (consoleMethod) {
+      consoleMethod(message, ...entry.args);
+    }
   }
 
   setLevel(level: LogLevel): void {

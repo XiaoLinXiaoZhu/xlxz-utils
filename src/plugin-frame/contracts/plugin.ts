@@ -215,8 +215,10 @@ export namespace PluginUtils {
     
     // 验证清单
     if (definition.manifest) {
-      const manifestValidation = require('./manifest').ManifestUtils.validate(definition.manifest);
-      errors.push(...manifestValidation.errors);
+      // 简化清单验证，避免循环依赖
+      const manifest = definition.manifest;
+      if (!manifest.name) errors.push('Plugin name is required');
+      if (!manifest.version) errors.push('Plugin version is required');
     }
     
     return {

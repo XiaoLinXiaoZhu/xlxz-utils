@@ -170,12 +170,12 @@ async function demonstrateTypeSafeUsage(runtime: any) {
   const eventBus = runtime.eventBus;
   
   // 监听作用域切换事件
-  eventBus.on('core:scope-changed', (payload) => {
+  eventBus.on('core:scope-changed' as any, (payload: any) => {
     console.log('Scope changed:', payload);
   });
   
   // 触发自定义事件
-  eventBus.emit('demo:custom-event', {
+  eventBus.emit('demo:custom-event' as any, {
     message: 'This is a custom event',
     timestamp: new Date()
   });

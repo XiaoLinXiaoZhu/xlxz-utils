@@ -50,7 +50,7 @@ describe('ObjectUtils', () => {
         string: 'hello',
         number: 42,
         boolean: true,
-        nullValue: null
+        nullValue: null as any
       };
 
       const result = flattenObject(obj);

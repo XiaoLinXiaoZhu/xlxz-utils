@@ -151,10 +151,13 @@ export const createRuntime = (initialScope: ScopeName) => {
   const createLogger = (context: string): Logger => {
     const log = (level: string, message: string, ...args: any[]) => {
       const timestamp = new Date().toISOString();
-      console[level as keyof Console]?.(
-        `[${timestamp}] [${level.toUpperCase()}] [${context}] ${message}`,
-        ...args
-      );
+      const consoleMethod = console[level as keyof Console] as Function;
+      if (consoleMethod) {
+        consoleMethod(
+          `[${timestamp}] [${level.toUpperCase()}] [${context}] ${message}`,
+          ...args
+        );
+      }
     };
 
     return {
@@ -308,7 +311,8 @@ export const createRuntime = (initialScope: ScopeName) => {
     // 禁用当前作用域的插件
     for (const [name, plugin] of state.plugins) {
       if (plugin.status === PluginStatus.ENABLED) {
-        await plugin.definition.lifecycle.onDisable();
+        const coreApi = createApiForPlugin(plugin.definition);
+        await plugin.definition.lifecycle.onDisable(coreApi);
         plugin.status = PluginStatus.DISABLED;
       }
     }
@@ -319,7 +323,8 @@ export const createRuntime = (initialScope: ScopeName) => {
     // 启用新作用域的插件
     for (const [name, plugin] of state.plugins) {
       if (plugin.status === PluginStatus.LOADED) {
-        await plugin.definition.lifecycle.onEnable();
+        const coreApi = createApiForPlugin(plugin.definition);
+        await plugin.definition.lifecycle.onEnable(coreApi);
         plugin.status = PluginStatus.ENABLED;
         plugin.enableTime = new Date();
       }
@@ -353,10 +358,12 @@ export const createRuntime = (initialScope: ScopeName) => {
     // 禁用所有插件
     for (const [name, plugin] of state.plugins) {
       if (plugin.status === PluginStatus.ENABLED) {
-        await plugin.definition.lifecycle.onDisable();
+        const coreApi = createApiForPlugin(plugin.definition);
+        await plugin.definition.lifecycle.onDisable(coreApi);
       }
       if (plugin.definition.lifecycle.onUnload) {
-        await plugin.definition.lifecycle.onUnload();
+        const coreApi = createApiForPlugin(plugin.definition);
+        await plugin.definition.lifecycle.onUnload(coreApi);
       }
     }
 
